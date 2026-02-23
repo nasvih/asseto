@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Home, Key, Car, CarFront } from "lucide-react";
+import { Home, Key, Car, CarFront, ArrowUpRight } from "lucide-react";
 import propertyResale from "@/assets/property-resale.jpg";
 import propertyRental from "@/assets/property-rental.jpg";
 import carResale from "@/assets/car-resale.jpg";
@@ -10,77 +10,94 @@ const services = [
   {
     icon: Home,
     title: "Property Resale",
-    description: "Premium homes, plots, and land — verified and ready for ownership transfer across Kerala.",
+    description: "Premium homes, plots, and land across Kerala — fully verified with clear documentation and fair market pricing.",
     image: propertyResale,
+    tags: ["Houses", "Plots", "Land", "Villas"],
   },
   {
     icon: Key,
     title: "Property Rental",
-    description: "Handpicked rental properties for families, professionals, and businesses seeking quality living.",
+    description: "Handpicked rental homes, apartments, and commercial spaces for families, professionals, and businesses.",
     image: propertyRental,
+    tags: ["Homes", "Apartments", "Commercial", "PG"],
   },
   {
     icon: Car,
     title: "Car Resale",
-    description: "Thoroughly inspected pre-owned vehicles at competitive prices with complete documentation.",
+    description: "Thoroughly inspected pre-owned vehicles at competitive prices. Every car comes with complete history and documentation.",
     image: carResale,
+    tags: ["Sedans", "SUVs", "Hatchbacks", "Premium"],
   },
   {
     icon: CarFront,
     title: "Car Rental",
-    description: "Flexible vehicle rentals for daily commutes, road trips, or business travel across Kerala.",
+    description: "Flexible vehicle rentals — daily, weekly, or monthly — for personal or business use across Kerala.",
     image: carRental,
+    tags: ["Daily", "Weekly", "Monthly", "Self-drive"],
   },
 ];
 
 const ServicesSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="services" className="py-24 md:py-32 bg-secondary">
+    <section id="services" className="section-padding bg-secondary/50 overflow-hidden">
       <div className="container mx-auto px-6" ref={ref}>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
-          className="text-center mb-16"
+          className="text-center mb-16 max-w-2xl mx-auto"
         >
-          <p className="text-primary font-medium tracking-[0.2em] uppercase text-sm mb-4">
-            What We Offer
-          </p>
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground">
-            Our Services
+          <span className="text-primary font-semibold tracking-[0.15em] uppercase text-xs">
+            What We Do
+          </span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4">
+            Our Core Services
           </h2>
+          <p className="mt-4 text-muted-foreground text-base">
+            Four dedicated verticals to serve every asset need — from premium properties to quality vehicles.
+          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
           {services.map((service, i) => (
             <motion.div
               key={service.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="group relative overflow-hidden rounded-lg bg-background border border-border hover:border-primary/30 transition-all duration-500"
+              transition={{ duration: 0.7, delay: i * 0.15 }}
+              className="group relative bg-background rounded-2xl border border-border overflow-hidden hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-500"
             >
-              <div className="aspect-[16/10] overflow-hidden">
+              <div className="aspect-[16/9] overflow-hidden relative">
                 <img
                   src={service.image}
                   alt={service.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                   loading="lazy"
                 />
-              </div>
-              <div className="p-6 md:p-8">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center">
-                    <service.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-display font-semibold text-foreground">
-                    {service.title}
-                  </h3>
+                <div className="absolute inset-0 bg-gradient-to-t from-surface-dark/60 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex gap-2 flex-wrap">
+                  {service.tags.map((tag) => (
+                    <span key={tag} className="text-xs font-medium bg-surface-dark/50 backdrop-blur-sm text-surface-dark-foreground/90 px-3 py-1 rounded-full">
+                      {tag}
+                    </span>
+                  ))}
                 </div>
-                <p className="text-muted-foreground leading-relaxed">
+              </div>
+
+              <div className="p-6 md:p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
+                      <service.icon className="w-5 h-5 text-primary group-hover:text-primary-foreground transition-colors" />
+                    </div>
+                    <h3 className="text-xl font-bold text-foreground">{service.title}</h3>
+                  </div>
+                  <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 shrink-0 mt-1" />
+                </div>
+                <p className="mt-4 text-muted-foreground leading-relaxed text-sm">
                   {service.description}
                 </p>
               </div>
