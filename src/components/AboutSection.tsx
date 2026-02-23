@@ -1,67 +1,95 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import propertyResale from "@/assets/property-resale.jpg";
 
 const AboutSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+
+  const container = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.15 } },
+  };
+  const item = {
+    hidden: { opacity: 0, y: 30 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.7 } },
+  };
 
   return (
-    <section id="about" className="py-24 md:py-32 bg-background">
+    <section id="about" className="section-padding bg-background overflow-hidden">
       <div className="container mx-auto px-6" ref={ref}>
-        <div className="max-w-3xl mx-auto text-center">
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-primary font-medium tracking-[0.2em] uppercase text-sm mb-4"
-          >
-            About Asseto
-          </motion.p>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-3xl md:text-5xl font-display font-bold text-foreground leading-tight"
-          >
-            Redefining Asset
-            <br />
-            <span className="italic font-normal">Management in Kerala</span>
-          </motion.h2>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-8 space-y-5 text-muted-foreground text-lg leading-relaxed"
-          >
-            <p>
-              At Asseto, we believe every asset transaction should be transparent, seamless, and premium. Based in Kerala, we specialize in connecting buyers, sellers, and renters with verified, high-quality properties and vehicles.
-            </p>
-            <p>
-              Our dedicated team brings deep market expertise and a commitment to trust — ensuring every deal is backed by thorough verification and personalized service.
-            </p>
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate={isInView ? "show" : "hidden"}
+          className="grid lg:grid-cols-2 gap-16 items-center"
+        >
+          {/* Image */}
+          <motion.div variants={item} className="relative">
+            <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
+              <img
+                src={propertyResale}
+                alt="Premium Kerala property"
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-surface-dark/30 to-transparent" />
+            </div>
+            {/* Floating card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.6, delay: 0.8 }}
+              className="absolute -bottom-6 -right-6 md:right-8 bg-background rounded-xl shadow-2xl p-5 border border-border"
+            >
+              <p className="text-3xl font-bold text-foreground">10+</p>
+              <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Years of Trust</p>
+            </motion.div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="mt-12 flex items-center justify-center gap-12 md:gap-20"
-          >
-            {[
-              { num: "500+", label: "Assets Managed" },
-              { num: "10+", label: "Years Experience" },
-              { num: "98%", label: "Client Satisfaction" },
-            ].map((stat) => (
-              <div key={stat.label} className="text-center">
-                <p className="text-3xl md:text-4xl font-display font-bold text-foreground">{stat.num}</p>
-                <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
-              </div>
-            ))}
-          </motion.div>
-        </div>
+          {/* Content */}
+          <div>
+            <motion.span variants={item} className="text-primary font-semibold tracking-[0.15em] uppercase text-xs">
+              About Asseto
+            </motion.span>
+
+            <motion.h2 variants={item} className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 leading-tight">
+              Premium Asset Management,{" "}
+              <span className="text-gradient">Rooted in Kerala</span>
+            </motion.h2>
+
+            <motion.p variants={item} className="mt-6 text-muted-foreground text-base leading-relaxed">
+              Asseto is not just a marketplace — we are your trusted asset partner. Whether you're looking to buy your dream home, sell a property, rent a vehicle, or invest in land, we ensure every transaction is backed by thorough verification, market expertise, and personalized guidance.
+            </motion.p>
+
+            <motion.p variants={item} className="mt-4 text-muted-foreground text-base leading-relaxed">
+              Based in Kerala, we understand the local market deeply. Our team works to bridge buyers and sellers with transparency, ensuring premium value for every asset we manage.
+            </motion.p>
+
+            <motion.div variants={item} className="mt-8 grid grid-cols-3 gap-6">
+              {[
+                { num: "500+", label: "Happy Clients" },
+                { num: "98%", label: "Satisfaction" },
+                { num: "₹50Cr+", label: "Assets Managed" },
+              ].map((stat) => (
+                <div key={stat.label} className="text-center md:text-left">
+                  <p className="text-2xl md:text-3xl font-bold text-foreground">{stat.num}</p>
+                  <p className="text-xs text-muted-foreground mt-1 uppercase tracking-wider">{stat.label}</p>
+                </div>
+              ))}
+            </motion.div>
+
+            <motion.div variants={item} className="mt-8">
+              <a
+                href="#services"
+                className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:gap-3 transition-all duration-300"
+              >
+                Discover our services
+                <span className="text-lg">→</span>
+              </a>
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
