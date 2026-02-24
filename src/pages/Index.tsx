@@ -5,6 +5,7 @@ import ServicesSection from "@/components/ServicesSection";
 import FeaturedAssets from "@/components/FeaturedAssets";
 import ProcessSection from "@/components/ProcessSection";
 import WhyChooseUs from "@/components/WhyChooseUs";
+import FounderSection from "@/components/FounderSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import CTABanner from "@/components/CTABanner";
 import ContactSection from "@/components/ContactSection";
@@ -20,6 +21,7 @@ const Index = () => {
       <FeaturedAssets />
       <ProcessSection />
       <WhyChooseUs />
+      <FounderSection />
       <TestimonialsSection />
       <CTABanner />
       <ContactSection />
