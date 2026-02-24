@@ -1,7 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import propertyResale from "@/assets/property-resale.jpg";
-import finosPhoto from "@/assets/finos.jpg";
 
 const AboutSection = () => {
   const ref = useRef(null);
