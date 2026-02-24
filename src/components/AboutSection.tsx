@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import propertyResale from "@/assets/property-resale.jpg";
+import finosPhoto from "@/assets/finos.jpg";
 
 const AboutSection = () => {
   const ref = useRef(null);
@@ -35,15 +36,14 @@ const AboutSection = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-surface-dark/30 to-transparent" />
             </div>
-            {/* Floating card */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.6, delay: 0.8 }}
               className="absolute -bottom-6 -right-6 md:right-8 bg-background rounded-xl shadow-2xl p-5 border border-border"
             >
-              <p className="text-3xl font-bold text-foreground">10+</p>
-              <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Years of Trust</p>
+              <p className="text-3xl font-bold text-foreground">15+</p>
+              <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Years of Expertise</p>
             </motion.div>
           </motion.div>
 
@@ -88,6 +88,32 @@ const AboutSection = () => {
                 <span className="text-lg">→</span>
               </a>
             </motion.div>
+          </div>
+        </motion.div>
+
+        {/* Founder Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="mt-24 grid md:grid-cols-[auto_1fr] gap-10 items-center bg-secondary/50 rounded-2xl p-8 md:p-12 border border-border"
+        >
+          <div className="w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden shrink-0 mx-auto md:mx-0">
+            <img
+              src={finosPhoto}
+              alt="Finos Arangadan - Founder of Asseto"
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+          <div>
+            <p className="text-primary font-semibold tracking-[0.15em] uppercase text-xs">Meet the Founder</p>
+            <h3 className="text-2xl md:text-3xl font-bold text-foreground mt-2">Finos Arangadan</h3>
+            <p className="mt-4 text-muted-foreground text-base leading-relaxed">
+              Finos Arangadan is a seasoned real estate expert with over 15 years of experience in property reselling and rentals. In addition to real estate, he also specializes in car reselling and rental services, delivering trusted, reliable solutions to his clients.
+            </p>
+            <p className="mt-3 text-muted-foreground text-sm">
+              His deep understanding of Kerala's asset market and commitment to transparency have made Asseto a trusted name across the region.
+            </p>
           </div>
         </motion.div>
       </div>

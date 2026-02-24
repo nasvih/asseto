@@ -21,6 +21,9 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const linkColor = scrolled ? "text-foreground/70 hover:text-primary" : "text-white/80 hover:text-white";
+  const afterBg = scrolled ? "after:bg-primary" : "after:bg-white";
+
   return (
     <motion.nav
       initial={{ y: -100 }}
@@ -40,7 +43,7 @@ const Navbar = () => {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors duration-300 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
+                className={`text-sm font-medium ${linkColor} transition-colors duration-300 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] ${afterBg} after:transition-all after:duration-300 hover:after:w-full`}
               >
                 {link.label}
               </a>
@@ -61,7 +64,7 @@ const Navbar = () => {
           className="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-muted transition-colors"
           aria-label="Toggle menu"
         >
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {open ? <X className={`w-5 h-5 ${scrolled ? "text-foreground" : "text-white"}`} /> : <Menu className={`w-5 h-5 ${scrolled ? "text-foreground" : "text-white"}`} />}
         </button>
       </div>
 
