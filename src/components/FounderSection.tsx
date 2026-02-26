@@ -17,11 +17,11 @@ const FounderSection = () => {
             transition={{ duration: 0.7 }}
             className="relative flex justify-center lg:justify-start"
           >
-            <div className="relative rounded-2xl overflow-hidden w-full max-w-md aspect-[4/5]">
+            <div className="relative rounded-2xl overflow-hidden w-full max-w-md aspect-[4/4]">
               <img
                 src={finosPhoto}
                 alt="Finos Arangadan - Founder of Asseto"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-top"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-surface-dark/40 via-transparent to-transparent" />
@@ -30,7 +30,7 @@ const FounderSection = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="absolute -bottom-4 right-4 md:right-8 bg-background rounded-xl shadow-2xl p-5 border border-border"
+              className="absolute -bottom-5 right-0 md:right-4 bg-background rounded-xl shadow-2xl px-6 py-4 border border-border"
             >
               <p className="text-3xl font-bold text-foreground">15+</p>
               <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Years of Expertise</p>
