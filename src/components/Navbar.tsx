@@ -52,7 +52,11 @@ const Navbar = () => {
           <li>
             <a
               href="#contact"
-              className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-6 py-2.5 text-sm font-semibold hover:bg-primary/90 transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
+              className={`inline-flex items-center justify-center rounded-lg px-6 py-2.5 text-sm font-semibold transition-all duration-300 hover:shadow-lg ${
+                scrolled
+                  ? "bg-primary-foreground text-primary hover:bg-primary-foreground/90"
+                  : "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-primary/25"
+              }`}
             >
               Get in Touch
             </a>
