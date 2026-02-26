@@ -15,8 +15,8 @@ const ContactSection = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const text = `Hi, I'm *${form.name}*%0A📞 ${form.phone}%0A🏷️ Interested in: ${form.interest}%0A💬 ${form.message}`;
-    window.open(`https://wa.me/919744417999?text=${text}`, "_blank");
+    const text = `Hi, I'm *${form.name}*\nPhone: ${form.phone}\nInterested in: ${form.interest}\nMessage: ${form.message}`;
+    window.open(`https://wa.me/919744417999?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   return (
