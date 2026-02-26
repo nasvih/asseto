@@ -35,7 +35,7 @@ const Navbar = () => {
     >
       <div className="container mx-auto flex items-center justify-between h-20 px-6">
         <a href="#" className="flex items-center gap-2 ml-1">
-          <img src={logo} alt="Asseto" className="h-9" />
+          <img src={logo} alt="Asseto" className={`h-9 transition-all duration-500 ${scrolled ? "brightness-0 invert" : ""}`} />
         </a>
 
         <ul className="hidden lg:flex items-center gap-8">
