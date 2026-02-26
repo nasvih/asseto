@@ -10,7 +10,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
           <div className="md:col-span-2">
-            <img src={logo} alt="Asseto" className="h-8 brightness-0 invert mb-4" />
+            <img src={logo} alt="Asseto" className="h-8 brightness-0 invert mb-4 ml-1" />
             <p className="text-sm text-surface-dark-foreground/50 max-w-sm leading-relaxed">
               Kerala's premium asset management company. We specialize in property resale, rentals, car resale, and car rental services — backed by trust and transparency.
             </p>
