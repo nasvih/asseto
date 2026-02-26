@@ -68,7 +68,7 @@ const Navbar = () => {
           className="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-muted transition-colors"
           aria-label="Toggle menu"
         >
-          {open ? <X className={`w-5 h-5 ${scrolled ? "text-foreground" : "text-white"}`} /> : <Menu className={`w-5 h-5 ${scrolled ? "text-foreground" : "text-white"}`} />}
+          {open ? <X className={`w-5 h-5 ${scrolled ? "text-primary-foreground" : "text-white"}`} /> : <Menu className={`w-5 h-5 ${scrolled ? "text-primary-foreground" : "text-white"}`} />}
         </button>
       </div>
 
