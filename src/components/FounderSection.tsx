@@ -17,7 +17,7 @@ const FounderSection = () => {
             transition={{ duration: 0.7 }}
             className="relative flex justify-center lg:justify-start"
           >
-            <div className="relative rounded-2xl overflow-hidden w-full max-w-md aspect-[4/4]">
+            <div className="relative rounded-2xl overflow-hidden w-full max-w-md aspect-[5/6]">
               <img
                 src={finosPhoto}
                 alt="Finos Arangadan - Founder of Asseto"
