@@ -17,11 +17,11 @@ const FounderSection = () => {
             transition={{ duration: 0.7 }}
             className="relative flex justify-center lg:justify-start"
           >
-            <div className="relative rounded-2xl overflow-hidden w-full max-w-md aspect-[3/4]">
+            <div className="relative rounded-2xl overflow-hidden w-full max-w-md aspect-[4/5]">
               <img
                 src={finosPhoto}
                 alt="Finos Arangadan - Founder of Asseto"
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-cover object-center"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-surface-dark/40 via-transparent to-transparent" />
