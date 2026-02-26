@@ -21,8 +21,8 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const linkColor = scrolled ? "text-foreground/70 hover:text-primary" : "text-white/80 hover:text-white";
-  const afterBg = scrolled ? "after:bg-primary" : "after:bg-white";
+  const linkColor = scrolled ? "text-primary-foreground/80 hover:text-primary-foreground" : "text-white/80 hover:text-white";
+  const afterBg = scrolled ? "after:bg-primary-foreground" : "after:bg-white";
 
   return (
     <motion.nav
