@@ -1,5 +1,6 @@
 import logo from "@/assets/logo.webp";
 import { ArrowUp } from "lucide-react";
+import { INSTAGRAM_URL, WHATSAPP_URL } from "@/lib/seo";
 
 const Footer = () => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
@@ -64,14 +65,18 @@ const Footer = () => {
           </p>
 
           <div className="flex items-center gap-6">
-            {["Facebook", "Instagram", "LinkedIn", "WhatsApp"].map((social) => (
+            {[
+              { label: "Instagram", href: INSTAGRAM_URL },
+              { label: "WhatsApp", href: WHATSAPP_URL },
+            ].map((social) => (
               <a
-                key={social}
-                href={social === "WhatsApp" ? "https://wa.me/919744417999" : "#"}
-                {...(social === "WhatsApp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-xs text-surface-dark-foreground/40 hover:text-primary transition-colors duration-300"
               >
-                {social}
+                {social.label}
               </a>
             ))}
           </div>

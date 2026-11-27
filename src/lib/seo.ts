@@ -5,6 +5,7 @@ export const PHONE_DISPLAY = "+91 97444 17999";
 export const PHONE_E164 = "+919744417999";
 export const WHATSAPP_URL = "https://wa.me/919744417999";
 export const EMAIL = "info@asseto.in";
+export const INSTAGRAM_URL = "https://www.instagram.com/asseto.in/";
 
 export const absoluteUrl = (path: string) =>
   path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
@@ -35,6 +36,7 @@ export const businessJsonLd = {
     contactType: "customer service",
     areaServed: "IN",
   },
+  sameAs: [INSTAGRAM_URL],
 };
 
 export const websiteJsonLd = {
