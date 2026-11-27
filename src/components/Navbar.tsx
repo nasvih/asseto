@@ -4,11 +4,12 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Assets", href: "#featured" },
-  { label: "How It Works", href: "#process" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Assets", href: "/#featured" },
+  { label: "How It Works", href: "/#process" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const Navbar = () => {
@@ -34,8 +35,8 @@ const Navbar = () => {
       }`}
     >
       <div className="container mx-auto flex items-center justify-between h-20 px-6">
-        <a href="#" className="flex items-center gap-2 ml-1">
-          <img src={logo} alt="Asseto" className={`h-9 transition-all duration-500 ${scrolled ? "brightness-0 invert" : ""}`} />
+        <a href="/" className="flex items-center gap-2 ml-1" aria-label="Asseto home">
+          <img src={logo} alt="Asseto" width={90} height={36} className={`h-9 w-auto transition-all duration-500 ${scrolled ? "brightness-0 invert" : ""}`} />
         </a>
 
         <ul className="hidden lg:flex items-center gap-8">
@@ -51,7 +52,7 @@ const Navbar = () => {
           ))}
           <li>
             <a
-              href="#contact"
+              href="/#contact"
               className={`inline-flex items-center justify-center rounded-lg px-6 py-2.5 text-sm font-semibold transition-all duration-300 hover:shadow-lg ${
                 scrolled
                   ? "bg-primary-foreground text-primary hover:bg-primary-foreground/90"
@@ -93,7 +94,7 @@ const Navbar = () => {
             ))}
             <li className="mt-2">
               <a
-                href="#contact"
+                href="/#contact"
                 onClick={() => setOpen(false)}
                 className="block text-center rounded-lg bg-primary text-primary-foreground px-6 py-3 text-sm font-semibold"
               >

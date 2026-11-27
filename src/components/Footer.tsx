@@ -18,14 +18,15 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-sm font-semibold text-surface-dark-foreground mb-4 uppercase tracking-wider">Quick Links</h4>
+            <p className="text-sm font-semibold text-surface-dark-foreground mb-4 uppercase tracking-wider">Quick Links</p>
             <ul className="space-y-2.5">
               {[
-                { label: "About", href: "#about" },
-                { label: "Services", href: "#services" },
-                { label: "Featured Assets", href: "#featured" },
-                { label: "How It Works", href: "#process" },
-                { label: "Contact", href: "#contact" },
+                { label: "About", href: "/#about" },
+                { label: "Services", href: "/#services" },
+                { label: "Featured Assets", href: "/#featured" },
+                { label: "How It Works", href: "/#process" },
+                { label: "Blog", href: "/blog" },
+                { label: "Contact", href: "/#contact" },
               ].map((link) => (
                 <li key={link.label}>
                   <a href={link.href} className="text-sm text-surface-dark-foreground/50 hover:text-primary transition-colors duration-300">
@@ -38,11 +39,11 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h4 className="text-sm font-semibold text-surface-dark-foreground mb-4 uppercase tracking-wider">Services</h4>
+            <p className="text-sm font-semibold text-surface-dark-foreground mb-4 uppercase tracking-wider">Services</p>
             <ul className="space-y-2.5">
               {["Property Resale", "Property Rental", "Car Resale", "Car Rental"].map((s) => (
                 <li key={s}>
-                  <a href="#services" className="text-sm text-surface-dark-foreground/50 hover:text-primary transition-colors duration-300">
+                  <a href="/#services" className="text-sm text-surface-dark-foreground/50 hover:text-primary transition-colors duration-300">
                     {s}
                   </a>
                 </li>
@@ -61,7 +62,8 @@ const Footer = () => {
             {["Facebook", "Instagram", "LinkedIn", "WhatsApp"].map((social) => (
               <a
                 key={social}
-                href="#"
+                href={social === "WhatsApp" ? "https://wa.me/919744417999" : "#"}
+                {...(social === "WhatsApp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="text-xs text-surface-dark-foreground/40 hover:text-primary transition-colors duration-300"
               >
                 {social}
