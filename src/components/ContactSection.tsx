@@ -86,8 +86,9 @@ const ContactSection = () => {
 
             <form className="space-y-5" onSubmit={handleSubmit}>
               <div>
-                <label className="text-xs font-semibold text-foreground uppercase tracking-wider block mb-2">Name</label>
+                <label htmlFor="inq-name" className="text-xs font-semibold text-foreground uppercase tracking-wider block mb-2">Name</label>
                 <input
+                  id="inq-name"
                   type="text"
                   required
                   placeholder="Your full name"
@@ -97,8 +98,9 @@ const ContactSection = () => {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-foreground uppercase tracking-wider block mb-2">Phone</label>
+                <label htmlFor="inq-phone" className="text-xs font-semibold text-foreground uppercase tracking-wider block mb-2">Phone</label>
                 <input
+                  id="inq-phone"
                   type="tel"
                   required
                   placeholder="+91 XXXXX XXXXX"
@@ -108,8 +110,9 @@ const ContactSection = () => {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-foreground uppercase tracking-wider block mb-2">Interested In</label>
+                <label htmlFor="inq-interest" className="text-xs font-semibold text-foreground uppercase tracking-wider block mb-2">Interested In</label>
                 <select
+                  id="inq-interest"
                   value={form.interest}
                   onChange={(e) => setForm({ ...form, interest: e.target.value })}
                   className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
@@ -122,8 +125,9 @@ const ContactSection = () => {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-semibold text-foreground uppercase tracking-wider block mb-2">Message</label>
+                <label htmlFor="inq-message" className="text-xs font-semibold text-foreground uppercase tracking-wider block mb-2">Message</label>
                 <textarea
+                  id="inq-message"
                   rows={4}
                   placeholder="Tell us about your requirements..."
                   value={form.message}
