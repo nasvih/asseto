@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import finosPhoto from "@/assets/finos.jpg";
+import finosPhoto from "@/assets/finos.webp";
 
 const FounderSection = () => {
   const ref = useRef(null);
@@ -19,6 +19,8 @@ const FounderSection = () => {
           >
             <div className="relative rounded-2xl overflow-hidden w-full max-w-md aspect-[5/6]">
               <img
+                width={720}
+                height={1080}
                 src={finosPhoto}
                 alt="Finos Arangadan - Founder of Asseto"
                 className="w-full h-full object-cover object-top"

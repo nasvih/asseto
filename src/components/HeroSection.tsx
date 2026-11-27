@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroBg from "@/assets/hero-bg.webp";
+import heroBgSmall from "@/assets/hero-bg-800.webp";
 import { ArrowDown, Building2, Car, MapPin, Key } from "lucide-react";
 
 const stats = [
@@ -14,7 +15,17 @@ const HeroSection = () => {
     <section className="relative min-h-screen flex flex-col">
       {/* Background */}
       <div className="absolute inset-0">
-        <img src={heroBg} alt="Premium Kerala property" className="w-full h-full object-cover" />
+        <img
+          src={heroBg}
+          srcSet={`${heroBgSmall} 800w, ${heroBg} 1600w`}
+          sizes="100vw"
+          width={1600}
+          height={900}
+          alt="Premium Kerala property"
+          className="w-full h-full object-cover"
+          {...{ fetchpriority: "high" }}
+          decoding="async"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-surface-dark/80 via-surface-dark/60 to-surface-dark/90" />
       </div>
 

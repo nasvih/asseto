@@ -1,9 +1,10 @@
-import propertyResale from "@/assets/property-resale.jpg";
-import propertyRental from "@/assets/property-rental.jpg";
-import carResale from "@/assets/car-resale.jpg";
-import carRental from "@/assets/car-rental.jpg";
-import featuredVilla from "@/assets/featured-villa.jpg";
-import featuredLand from "@/assets/featured-land.jpg";
+import propertyResale from "@/assets/property-resale.webp";
+import propertyRental from "@/assets/property-rental.webp";
+import carResale from "@/assets/car-resale.webp";
+import carRental from "@/assets/car-rental.webp";
+import featuredVilla from "@/assets/featured-villa.webp";
+import featuredLand from "@/assets/featured-land.webp";
+import { morePosts } from "./posts-more";
 
 export interface Post {
   slug: string;
@@ -26,7 +27,7 @@ export interface Post {
 
 export const POSTS_DATE = "2026-11-27";
 
-export const posts: Post[] = [
+const basePosts: Post[] = [
   {
     slug: "how-to-sell-your-property-fast-in-kerala",
     title: "How to Sell Your Property Fast in Kerala (Without Underpricing It)",
@@ -86,7 +87,7 @@ Quick, honest answers build trust. Vague answers make buyers cautious and slow e
 
 Putting a board on the gate and telling relatives still works for some properties, but it limits you to people who happen to pass by. To sell fast you need the property in front of people who are actively looking and have the budget for it, including NRI buyers who are searching from the Gulf, Europe or elsewhere.
 
-This is where a local partner helps. At Asseto, our [property resale service](/#services) covers houses, plots, land and villas across Kerala. We verify the documents up front, help you price the property against the local market, present it properly, and connect you with verified buyers. We then support you through negotiation, paperwork, registration and handover.
+This is where a local partner helps. At Asseto, our [property resale service](/property-resale-kerala) covers houses, plots, land and villas across Kerala. We verify the documents up front, help you price the property against the local market, present it properly, and connect you with verified buyers. We then support you through negotiation, paperwork, registration and handover.
 
 ## 6. Negotiate with the end in mind
 
@@ -289,7 +290,7 @@ Some owners decide that managing a rental from abroad is not worth it and choose
 
 ## How Asseto can help
 
-Asseto's [property rental service](/#services) covers homes, apartments, commercial spaces and PG accommodation across Kerala. We help owners find and verify suitable tenants, and we work with you through the agreement and handover, with a dedicated point of contact so you are not chasing people across time zones.
+Asseto's [property rental service](/property-rental-kerala) covers homes, apartments, commercial spaces and PG accommodation across Kerala. We help owners find and verify suitable tenants, and we work with you through the agreement and handover, with a dedicated point of contact so you are not chasing people across time zones.
 
 [Message us on WhatsApp](https://wa.me/919744417999) from wherever you are, call **+91 97444 17999**, or use our [enquiry form](/#contact).`,
   },
@@ -375,7 +376,7 @@ At handover:
 
 ## Want it handled for you?
 
-Asseto's [car resale service](/#services) covers sedans, SUVs, hatchbacks and premium cars. We inspect the vehicle, help you price it fairly, connect you with verified buyers and support the paperwork through to handover.
+Asseto's [car resale service](/used-car-resale-kerala) covers sedans, SUVs, hatchbacks and premium cars. We inspect the vehicle, help you price it fairly, connect you with verified buyers and support the paperwork through to handover.
 
 Looking for a car instead of selling one? See our [car rental guide for Kerala](/blog/car-rental-in-kerala-guide). To sell your car, [message us on WhatsApp](https://wa.me/919744417999), call **+91 97444 17999**, or use the [enquiry form](/#contact).`,
   },
@@ -451,7 +452,7 @@ Return the car with the agreed fuel level, inspect it together with the provider
 
 ## Rent with Asseto
 
-Asseto's [car rental service](/#services) offers flexible daily, weekly and monthly rentals, including self-drive, for personal and business use across Kerala. Tell us your dates, where you will be travelling and the kind of car you need, and we will suggest suitable options.
+Asseto's [car rental service](/car-rental-kerala) offers flexible daily, weekly and monthly rentals, including self-drive, for personal and business use across Kerala. Tell us your dates, where you will be travelling and the kind of car you need, and we will suggest suitable options.
 
 Planning to sell your own car while you are home? Read our guide to [selling a used car in Kerala](/blog/selling-used-car-in-kerala-price-rc-transfer). To book or ask a question, [message us on WhatsApp](https://wa.me/919744417999), call **+91 97444 17999**, or use the [enquiry form](/#contact).`,
   },
@@ -539,10 +540,12 @@ Sign a sale agreement that records the price, advance, timeline, what is include
 
 ## Buy with a local partner
 
-Asseto's [property resale service](/#services) helps buyers find verified homes, villas and plots across Kerala, including Kochi. We check documentation before a property is presented, help you negotiate, and support the paperwork through registration and handover.
+Asseto's [property resale service](/property-resale-kerala) helps buyers find verified homes, villas and plots across Kerala, including Kochi. We check documentation before a property is presented, help you negotiate, and support the paperwork through registration and handover.
 
 If you are an owner on the other side of the deal, see our guide to [documents needed to sell a property in Kerala](/blog/documents-needed-to-sell-property-in-kerala). To start your search, [message us on WhatsApp](https://wa.me/919744417999), call **+91 97444 17999**, or use the [enquiry form](/#contact).`,
   },
 ];
+
+export const posts: Post[] = [...basePosts, ...morePosts];
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);

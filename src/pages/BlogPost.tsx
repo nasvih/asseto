@@ -57,8 +57,6 @@ const BlogPost = () => {
         description={post.description}
         path={`/blog/${post.slug}`}
         type="article"
-        image={imageUrl}
-        imageAlt={post.imageAlt}
         publishedTime={post.date}
         modifiedTime={post.date}
         jsonLd={[postLd, crumbsLd, businessJsonLd]}

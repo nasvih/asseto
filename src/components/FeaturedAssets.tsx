@@ -1,9 +1,9 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import featuredVilla from "@/assets/featured-villa.jpg";
-import featuredLand from "@/assets/featured-land.jpg";
-import featuredCar from "@/assets/featured-car.jpg";
-import featuredApartment from "@/assets/featured-apartment.jpg";
+import featuredVilla from "@/assets/featured-villa.webp";
+import featuredLand from "@/assets/featured-land.webp";
+import featuredCar from "@/assets/featured-car.webp";
+import featuredApartment from "@/assets/featured-apartment.webp";
 
 const assets = [
   {
@@ -79,6 +79,8 @@ const FeaturedAssets = () => {
             >
               <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
                 <img
+                  width={800}
+                  height={800}
                   src={asset.image}
                   alt={asset.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"

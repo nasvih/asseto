@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import ctaBg from "@/assets/cta-bg.jpg";
+import ctaBg from "@/assets/cta-bg.webp";
 
 const CTABanner = () => {
   const ref = useRef(null);
@@ -9,7 +9,7 @@ const CTABanner = () => {
   return (
     <section className="relative py-24 md:py-32 overflow-hidden" ref={ref}>
       <div className="absolute inset-0">
-        <img src={ctaBg} alt="Kerala landscape" className="w-full h-full object-cover" />
+        <img src={ctaBg} alt="Kerala landscape" width={1600} height={900} loading="lazy" decoding="async" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-surface-dark/80" />
       </div>
 

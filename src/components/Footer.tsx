@@ -1,4 +1,4 @@
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.webp";
 import { ArrowUp } from "lucide-react";
 
 const Footer = () => {
@@ -10,7 +10,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
           <div className="md:col-span-2">
-            <img src={logo} alt="Asseto" className="h-8 brightness-0 invert mb-4 ml-1" />
+            <img src={logo} alt="Asseto" width={80} height={32} loading="lazy" className="h-8 w-auto brightness-0 invert mb-4 ml-1" />
             <p className="text-sm text-surface-dark-foreground/50 max-w-sm leading-relaxed">
               Kerala's premium asset management company. We specialize in property resale, rentals, car resale, and car rental services — backed by trust and transparency.
             </p>
@@ -41,9 +41,14 @@ const Footer = () => {
           <div>
             <p className="text-sm font-semibold text-surface-dark-foreground mb-4 uppercase tracking-wider">Services</p>
             <ul className="space-y-2.5">
-              {["Property Resale", "Property Rental", "Car Resale", "Car Rental"].map((s) => (
+              {[
+                ["Property Resale", "/property-resale-kerala"],
+                ["Property Rental", "/property-rental-kerala"],
+                ["Car Resale", "/used-car-resale-kerala"],
+                ["Car Rental", "/car-rental-kerala"],
+              ].map(([s, href]) => (
                 <li key={s}>
-                  <a href="/#services" className="text-sm text-surface-dark-foreground/50 hover:text-primary transition-colors duration-300">
+                  <a href={href} className="text-sm text-surface-dark-foreground/50 hover:text-primary transition-colors duration-300">
                     {s}
                   </a>
                 </li>

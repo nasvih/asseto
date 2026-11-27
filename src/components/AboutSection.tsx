@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import propertyResale from "@/assets/property-resale.jpg";
+import propertyResale from "@/assets/property-resale.webp";
 
 const AboutSection = () => {
   const ref = useRef(null);
@@ -28,6 +28,8 @@ const AboutSection = () => {
           <motion.div variants={item} className="relative">
             <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
               <img
+                width={800}
+                height={512}
                 src={propertyResale}
                 alt="Premium Kerala property"
                 className="w-full h-full object-cover"

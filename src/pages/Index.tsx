@@ -12,6 +12,9 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
 import { businessJsonLd, websiteJsonLd } from "@/lib/seo";
+import { Helmet } from "react-helmet-async";
+import heroBg from "@/assets/hero-bg.webp";
+import heroBgSmall from "@/assets/hero-bg-800.webp";
 
 const Index = () => {
   return (
@@ -22,6 +25,14 @@ const Index = () => {
         path="/"
         jsonLd={[businessJsonLd, websiteJsonLd]}
       />
+      <Helmet>
+        <link
+          rel="preload"
+          as="image"
+          href={heroBg}
+          {...{ imagesrcset: `${heroBgSmall} 800w, ${heroBg} 1600w`, imagesizes: "100vw", fetchpriority: "high" }}
+        />
+      </Helmet>
       <Navbar />
       <HeroSection />
       <AboutSection />

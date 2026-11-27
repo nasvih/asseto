@@ -1,15 +1,17 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { Home, Key, Car, CarFront, ArrowUpRight } from "lucide-react";
-import propertyResale from "@/assets/property-resale.jpg";
-import propertyRental from "@/assets/property-rental.jpg";
-import carResale from "@/assets/car-resale.jpg";
-import carRental from "@/assets/car-rental.jpg";
+import propertyResale from "@/assets/property-resale.webp";
+import propertyRental from "@/assets/property-rental.webp";
+import carResale from "@/assets/car-resale.webp";
+import carRental from "@/assets/car-rental.webp";
 
 const services = [
   {
     icon: Home,
     title: "Property Resale",
+    href: "/property-resale-kerala",
     description: "Premium homes, plots, and land across Kerala — fully verified with clear documentation and fair market pricing.",
     image: propertyResale,
     tags: ["Houses", "Plots", "Land", "Villas"],
@@ -17,6 +19,7 @@ const services = [
   {
     icon: Key,
     title: "Property Rental",
+    href: "/property-rental-kerala",
     description: "Handpicked rental homes, apartments, and commercial spaces for families, professionals, and businesses.",
     image: propertyRental,
     tags: ["Homes", "Apartments", "Commercial", "PG"],
@@ -24,6 +27,7 @@ const services = [
   {
     icon: Car,
     title: "Car Resale",
+    href: "/used-car-resale-kerala",
     description: "Thoroughly inspected pre-owned vehicles at competitive prices. Every car comes with complete history and documentation.",
     image: carResale,
     tags: ["Sedans", "SUVs", "Hatchbacks", "Premium"],
@@ -31,6 +35,7 @@ const services = [
   {
     icon: CarFront,
     title: "Car Rental",
+    href: "/car-rental-kerala",
     description: "Flexible vehicle rentals — daily, weekly, or monthly — for personal or business use across Kerala.",
     image: carRental,
     tags: ["Daily", "Weekly", "Monthly", "Self-drive"],
@@ -70,8 +75,11 @@ const ServicesSection = () => {
               transition={{ duration: 0.7, delay: i * 0.15 }}
               className="group relative bg-background rounded-2xl border border-border overflow-hidden hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-500"
             >
+              <Link to={service.href} className="block">
               <div className="aspect-[16/9] overflow-hidden relative">
                 <img
+                  width={800}
+                  height={512}
                   src={service.image}
                   alt={service.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
@@ -101,6 +109,7 @@ const ServicesSection = () => {
                   {service.description}
                 </p>
               </div>
+              </Link>
             </motion.div>
           ))}
         </div>

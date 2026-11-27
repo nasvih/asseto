@@ -1,6 +1,8 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 
-// Pages are prerendered at build time for crawlers; the client renders fresh on top.
-createRoot(document.getElementById("root")!).render(<App />);
+const container = document.getElementById("root")!;
+// Routes are prerendered at build time; hydrate when markup is present (dev has none).
+if (container.hasChildNodes()) hydrateRoot(container, <App />);
+else createRoot(container).render(<App />);
